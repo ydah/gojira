@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gojira</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="TicketAuth.onGisLoad()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ruby/4.0-wasm-wasi@2.10.1/dist/browser.script.iife.js"></script>
+</head>
+<body>
+  <header>
+    <h1>gojira</h1>
+    <span id="summary"></span>
+    <span id="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <span id="synced-at"></span>
+    <a id="open-sheet" target="_blank" rel="noopener" hidden>Open sheet</a>
+    <button id="change-sheet" type="button" hidden>Change sheet</button>
+    <button id="login" type="button">Sign in with Google</button>
+    <button id="logout" type="button" hidden>Sign out</button>
+  </header>
+
+  <p id="boot">Loading Ruby… (the first load may take a few dozen seconds)</p>
+
+  <main id="app" hidden>
+    <p id="signed-out">Click "Sign in with Google" to load your tickets.</p>
+
+    <section id="setup" hidden>
+      <h2>Spreadsheet setup</h2>
+      <p><button id="create-sheet" type="button">Create a new spreadsheet</button></p>
+      <p>
+        <input id="sheet-id-input" placeholder="URL or ID of a spreadsheet created by this app" size="60">
+        <button id="use-sheet" type="button">Use this spreadsheet</button>
+      </p>
+    </section>
+
+    <section id="main-view" hidden>
+      <form id="filters" onsubmit="return false">
+        <label><input type="checkbox" name="status" value="todo" checked>To do</label>
+        <label><input type="checkbox" name="status" value="doing" checked>Doing</label>
+        <label><input type="checkbox" name="status" value="waiting" checked>Waiting</label>
+        <label><input type="checkbox" name="status" value="done">Done</label>
+        <input id="keyword" type="search" placeholder="Keyword">
+        <select id="tag-filter"></select>
+        <select id="sort">
+          <option value="due">By due date</option>
+          <option value="priority">By priority</option>
+          <option value="updated">Recently updated</option>
+          <option value="id">By number</option>
+        </select>
+        <label><input id="show-archived" type="checkbox">Show archived</label>
+      </form>
+      <p>
+        <button id="new" type="button">+ New ticket</button>
+        <button id="reload" type="button">Reload</button>
+      </p>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form id="editor-form">
+      <h2 id="editor-heading"></h2>
+      <label>Title <input name="title" required></label>
+      <label>Status
+        <select name="status">
+          <option value="todo">To do</option><option value="doing">Doing</option>
+          <option value="waiting">Waiting</option><option value="done">Done</option>
+        </select>
+      </label>
+      <label>Priority
+        <select name="priority">
+          <option value="high">High</option><option value="mid">Medium</option><option value="low">Low</option>
+        </select>
+      </label>
+      <label>Due <input name="due" type="date"></label>
+      <label>Tags (comma-separated) <input name="tags"></label>
+      <label>Notes <textarea name="body" rows="8"></textarea></label>
+      <menu>
+        <button type="submit">Save</button>
+        <button id="cancel" type="button">Cancel</button>
+        <button id="archive" type="button" class="secondary"></button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <!-- Definition-only files are evaluated synchronously (in document order). Only main.rb is async and goes last -->
+  <script type="text/ruby" src="src/domain/ticket.rb"></script>
+  <script type="text/ruby" src="src/domain/ticket_mapper.rb"></script>
+  <script type="text/ruby" src="src/domain/ticket_query.rb"></script>
+  <script type="text/ruby" src="src/domain/ticket_repository.rb"></script>
+  <script type="text/ruby" src="src/domain/sheet_template.rb"></script>
+  <script type="text/ruby" src="src/infra/async.rb"></script>
+  <script type="text/ruby" src="src/infra/clock.rb"></script>
+  <script type="text/ruby" src="src/infra/auth.rb"></script>
+  <script type="text/ruby" src="src/infra/sheets_client.rb"></script>
+  <script type="text/ruby" src="src/ui/views.rb"></script>
+  <script type="text/ruby" src="src/ui/app.rb"></script>
+  <script type="text/ruby" src="src/main.rb" data-eval="async"></script>
+</body>
+</html>

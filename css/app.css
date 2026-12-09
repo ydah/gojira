@@ -1,0 +1,27 @@
+:root { --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --danger: #cf222e; --warn: #9a6700; font-family: system-ui, sans-serif; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--fg); }
+header { display: flex; gap: 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; }
+#summary, #synced-at, #status { color: var(--muted); font-size: 13px; }
+.spacer { flex: 1; }
+main, #boot { padding: 12px 16px; }
+#filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+table.tickets { width: 100%; border-collapse: collapse; }
+.tickets th, .tickets td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.tickets tbody tr { cursor: pointer; }
+.tickets tbody tr:hover { background: #f6f8fa; }
+tr.overdue td:nth-child(5) { color: var(--danger); font-weight: bold; }
+tr.st-done .title { text-decoration: line-through; color: var(--muted); }
+tr.archived { opacity: .5; }
+.tag { display: inline-block; padding: 0 6px; margin-right: 4px; border-radius: 10px; background: #ddf4ff; font-size: 12px; }
+dialog { width: min(560px, 92vw); }
+dialog label { display: block; margin: 8px 0; }
+dialog input, dialog select, dialog textarea { display: block; width: 100%; box-sizing: border-box; }
+dialog menu { display: flex; gap: 8px; padding: 0; }
+body.busy button { pointer-events: none; opacity: .5; }
+#toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); max-width: 90vw;
+         padding: 8px 16px; border-radius: 6px; background: #24292f; color: #fff; display: none; }
+#toast.show { display: block; }
+#toast.error { background: var(--danger); }
+#toast.warn { background: var(--warn); }

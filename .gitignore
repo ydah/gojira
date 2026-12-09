@@ -1,0 +1,4 @@
+# Holds the OAuth client ID (keep it out of Git)
+js/config.js
+
+.DS_Store
